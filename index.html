@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Online Saya</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md py-4 px-6 md:px-12 flex justify-between items-center sticky top-0 z-50">
+        <div class="text-2xl font-bold text-gray-800">Toko Saya</div>
+        <nav>
+            <ul class="flex space-x-4 text-gray-600 font-medium">
+                <li><a href="#" class="hover:text-blue-600">Beranda</a></li>
+                <li><a href="#produk" class="hover:text-blue-600">Produk</a></li>
+                <li><a href="#keranjang" class="hover:text-blue-600">Keranjang</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 flex-grow">
+
+        <!-- Hero Section -->
+        <section class="bg-blue-600 text-white rounded-xl shadow-lg p-8 md:p-16 mb-12 text-center">
+            <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mb-4">Temukan Produk Keren Kami!</h1>
+            <p class="text-lg md:text-xl mb-6 opacity-90">Kualitas terbaik, harga terjangkau. Belanja sekarang!</p>
+            <a href="#produk" class="bg-white text-blue-600 font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-100 transition duration-300">Lihat Semua Produk</a>
+        </section>
+
+        <!-- Product List Section -->
+        <section id="produk" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Product Card 1 -->
+            <div class="product-card bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center text-center transition-transform hover:scale-105">
+                <img src="https://placehold.co/400x300/e0e7ff/1f2937?text=Sepatu+Stylish" alt="Sepatu Stylish" class="w-full h-48 object-cover rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Sepatu Stylish</h3>
+                <p class="text-gray-600 text-sm mb-4">Sepatu nyaman untuk gaya harian Anda.</p>
+                <div class="flex items-center mb-4">
+                    <span class="text-2xl font-bold text-blue-600">Rp 450.000</span>
+                </div>
+                <button class="add-to-cart-btn bg-blue-600 text-white font-semibold py-2 px-6 rounded-full shadow-md hover:bg-blue-700 transition duration-300" data-name="Sepatu Stylish" data-price="450000">Tambah ke Keranjang</button>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="product-card bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center text-center transition-transform hover:scale-105">
+                <img src="https://placehold.co/400x300/e0e7ff/1f2937?text=Tas+Kulit+Elegan" alt="Tas Kulit Elegan" class="w-full h-48 object-cover rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Tas Kulit Elegan</h3>
+                <p class="text-gray-600 text-sm mb-4">Tas berkualitas tinggi untuk setiap kesempatan.</p>
+                <div class="flex items-center mb-4">
+                    <span class="text-2xl font-bold text-blue-600">Rp 600.000</span>
+                </div>
+                <button class="add-to-cart-btn bg-blue-600 text-white font-semibold py-2 px-6 rounded-full shadow-md hover:bg-blue-700 transition duration-300" data-name="Tas Kulit Elegan" data-price="600000">Tambah ke Keranjang</button>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="product-card bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center text-center transition-transform hover:scale-105">
+                <img src="https://placehold.co/400x300/e0e7ff/1f2937?text=Jam+Tangan+Mewah" alt="Jam Tangan Mewah" class="w-full h-48 object-cover rounded-lg mb-4">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Jam Tangan Mewah</h3>
+                <p class="text-gray-600 text-sm mb-4">Aksesori sempurna untuk melengkapi gaya Anda.</p>
+                <div class="flex items-center mb-4">
+                    <span class="text-2xl font-bold text-blue-600">Rp 850.000</span>
+                </div>
+                <button class="add-to-cart-btn bg-blue-600 text-white font-semibold py-2 px-6 rounded-full shadow-md hover:bg-blue-700 transition duration-300" data-name="Jam Tangan Mewah" data-price="850000">Tambah ke Keranjang</button>
+            </div>
+            
+        </section>
+
+        <!-- Cart Section -->
+        <section id="keranjang" class="mt-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Keranjang Belanja</h2>
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <div id="cart-items" class="space-y-4">
+                    <!-- Cart items will be injected here by JavaScript -->
+                    <p class="text-gray-500 text-center">Keranjang Anda kosong.</p>
+                </div>
+                <div class="border-t border-gray-200 mt-6 pt-6 flex justify-between items-center">
+                    <span class="text-xl font-bold text-gray-800">Total:</span>
+                    <span id="cart-total" class="text-xl font-bold text-blue-600">Rp 0</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 px-4 mt-12">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2024 Toko Saya. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for basic cart functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+
+            let cart = [];
+
+            // Function to save cart to localStorage
+            const saveCart = () => {
+                localStorage.setItem('cart', JSON.stringify(cart));
+            };
+
+            // Function to load cart from localStorage
+            const loadCart = () => {
+                const storedCart = localStorage.getItem('cart');
+                if (storedCart) {
+                    cart = JSON.parse(storedCart);
+                    updateCartUI();
+                }
+            };
+
+            // Function to update the cart UI
+            const updateCartUI = () => {
+                cartItemsContainer.innerHTML = ''; // Clear current items
+                let total = 0;
+
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p class="text-gray-500 text-center">Keranjang Anda kosong.</p>';
+                } else {
+                    cart.forEach(item => {
+                        const itemElement = document.createElement('div');
+                        itemElement.className = 'flex justify-between items-center bg-gray-50 p-4 rounded-lg shadow-sm';
+                        itemElement.innerHTML = `
+                            <span class="font-medium text-gray-700">${item.name}</span>
+                            <span class="text-blue-600 font-semibold">${formatRupiah(item.price)}</span>
+                        `;
+                        cartItemsContainer.appendChild(itemElement);
+                        total += item.price;
+                    });
+                }
+                cartTotalElement.textContent = formatRupiah(total);
+                saveCart();
+            };
+
+            // Add event listener to each 'Add to Cart' button
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productName = e.target.getAttribute('data-name');
+                    const productPrice = parseFloat(e.target.getAttribute('data-price'));
+
+                    const product = {
+                        name: productName,
+                        price: productPrice
+                    };
+
+                    cart.push(product);
+                    updateCartUI();
+                });
+            });
+
+            // Function to format number to Rupiah
+            const formatRupiah = (number) => {
+                const formatter = new Intl.NumberFormat('id-ID', {
+                    style: 'currency',
+                    currency: 'IDR',
+                    minimumFractionDigits: 0
+                });
+                return formatter.format(number);
+            };
+
+            // Load cart on initial page load
+            loadCart();
+        });
+    </script>
+
+</body>
+</html>
